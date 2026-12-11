@@ -67,8 +67,8 @@ export default function ChatWidget() {
       <AnimatePresence>
         {!open && (
           <motion.button initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ delay: 0.4 }}
-            onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-line bg-panel/90 p-2.5 sm:py-2.5 sm:pl-3 sm:pr-4 text-sm font-medium shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition hover:border-accent/50">
-            <span className="relative grid h-8 w-8 place-items-center"><RobotFace size={32} /><span className="absolute -right-0.5 top-0 h-2.5 w-2.5 rounded-full border-2 border-panel bg-ok" /></span>
+            id="chat-launcher" onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex h-16 items-center gap-3 rounded-full border border-line bg-panel/90 px-2.5 sm:pl-3 sm:pr-5 text-[15px] font-medium shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition hover:border-accent/50">
+            <span className="relative grid h-11 w-11 place-items-center"><RobotFace size={44} /><span className="absolute -right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-panel bg-ok" /></span>
             <span className="hidden sm:inline">Ask about me</span>
           </motion.button>
         )}
@@ -79,7 +79,7 @@ export default function ChatWidget() {
             initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.97 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-3 bottom-3 z-50 flex max-h-[min(640px,calc(100vh-24px))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[400px]">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <div className="flex items-center gap-3"><RobotFace size={36} /><div><p className="font-semibold">Ask about Waheed</p><p className="text-xs text-muted">Answers come from my CV and projects, with sources.</p></div></div>
+              <div className="flex items-center gap-3"><RobotFace size={44} /><div><p className="font-semibold">Ask about Waheed</p><p className="text-xs text-muted">Answers come from my CV and projects, with sources.</p></div></div>
               <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 text-xl leading-none text-muted hover:text-ink" aria-label="Close">×</button>
             </div>
             <div ref={log} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">

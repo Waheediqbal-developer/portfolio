@@ -6,6 +6,16 @@ import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 
 export default function BackToTop() {
   const [show, setShow] = useState(false);
   const [launching, setLaunching] = useState(false);
+  const [right, setRight] = useState(20 + 64 + 12); // sits on the same line, just left of the chat button
+
+  useEffect(() => {
+    const el = document.getElementById("chat-launcher");
+    if (!el) return;
+    const place = () => { const w = el.getBoundingClientRect().width; if (w) setRight(20 + w + 12); };
+    place();
+    const ro = new ResizeObserver(place); ro.observe(el);
+    return () => ro.disconnect();
+  }, [show]);
   const rocket = useAnimationControls();
   const reduce = useReducedMotion();
 
@@ -32,8 +42,8 @@ export default function BackToTop() {
       {(show || launching) && (
         <motion.button key="rocket" onClick={launch} aria-label="Back to top"
           initial={{ opacity: 0, y: 16, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.9 }} transition={{ duration: 0.25 }}
-          className="group fixed bottom-[76px] right-5 z-40 grid h-12 w-12 place-items-center overflow-visible rounded-full border border-line bg-panel/90 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-accent/50 sm:right-6">
-          <motion.svg animate={rocket} width="26" height="34" viewBox="0 0 26 34" className="-mt-1 overflow-visible" aria-hidden>
+          style={{ right }} className="group fixed bottom-5 z-40 grid h-16 w-16 place-items-center overflow-visible rounded-full border border-line bg-panel/90 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-accent/50">
+          <motion.svg animate={rocket} width="34" height="44" viewBox="0 0 26 34" className="-mt-1.5 overflow-visible" aria-hidden>
             {/* flame: idle flicker on hover, full burn while launching */}
             <g style={{ transformOrigin: "13px 24px" }}
               className={launching ? "rocket-flame rocket-flame-on" : "rocket-flame opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"}>
