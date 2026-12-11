@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-/* A small baby robot: its eyes follow the pointer and it blinks now and then. */
-export default function RobotFace({ size = 34 }: { size?: number }) {
+export type RobotBody = "none" | "stand" | "walk" | "climb";
+
+/* A small baby robot: its eyes follow the pointer and it blinks now and then.
+   With a body, it can stand, walk (legs swing) or climb (arms up, legs scrambling). */
+export default function RobotFace({ size = 34, body = "none", gaze }: { size?: number; body?: RobotBody; gaze?: { x: number; y: number } }) {
   const ref = useRef<SVGSVGElement>(null);
   const reduce = useReducedMotion();
   const [look, setLook] = useState({ x: 0, y: 0 });
@@ -33,20 +36,22 @@ export default function RobotFace({ size = 34 }: { size?: number }) {
     return () => { window.removeEventListener("pointermove", onMove); clearTimeout(t); };
   }, [reduce]);
 
+  const eyes = gaze ?? look;
   const eye = (cx: number) => (
     <g>
       <motion.ellipse cx={cx} cy={19} rx={3.1} fill="#0b1020" animate={{ ry: blink ? 0.35 : 3.4 }} transition={{ duration: 0.07 }} />
       {!blink && (
         <>
-          <circle cx={cx + look.x} cy={19 + look.y} r={1.9} fill="#4fd1c5" />
-          <circle cx={cx + look.x + 0.7} cy={18.2 + look.y} r={0.6} fill="#fff" />
+          <circle cx={cx + eyes.x} cy={19 + eyes.y} r={1.9} fill="#4fd1c5" />
+          <circle cx={cx + eyes.x + 0.7} cy={18.2 + eyes.y} r={0.6} fill="#fff" />
         </>
       )}
     </g>
   );
 
   return (
-    <svg ref={ref} width={size} height={size} viewBox="0 0 36 36" aria-hidden className="overflow-visible">
+    <svg ref={ref} width={size} height={body === "none" ? size : (size * 46) / 36} viewBox={body === "none" ? "0 0 36 36" : "0 0 36 46"} aria-hidden className="overflow-visible">
+      {body !== "none" && <Body mode={body} reduce={!!reduce} />}
       {/* antenna */}
       <line x1="18" y1="7.5" x2="18" y2="3.5" stroke="#ffb224" strokeWidth="1.6" strokeLinecap="round" />
       <motion.circle cx="18" cy="3" r="2" fill="#ffb224"
@@ -66,5 +71,32 @@ export default function RobotFace({ size = 34 }: { size?: number }) {
         <path d="M15.6 23.3 Q18 25.2 20.4 23.3" stroke="#4fd1c5" strokeWidth="1.2" fill="none" strokeLinecap="round" />
       </motion.g>
     </svg>
+  );
+}
+
+function Body({ mode, reduce }: { mode: Exclude<RobotBody, "none">; reduce: boolean }) {
+  const moving = !reduce && (mode === "walk" || mode === "climb");
+  const swing = (dir: 1 | -1) => (moving ? { rotate: [dir * 24, -dir * 24, dir * 24] } : { rotate: 0 });
+  const t = { duration: mode === "climb" ? 0.3 : 0.42, repeat: moving ? Infinity : 0, ease: "easeInOut" as const };
+  return (
+    <g>
+      {/* legs swing from the hips */}
+      <motion.rect x="12.6" y="35" width="4" height="9" rx="2" fill="#e39a12" animate={swing(1)} transition={t} style={{ transformOrigin: "14.6px 35.5px" }} />
+      <motion.rect x="19.4" y="35" width="4" height="9" rx="2" fill="#e39a12" animate={swing(-1)} transition={t} style={{ transformOrigin: "21.4px 35.5px" }} />
+      <rect x="11" y="29" width="14" height="8" rx="3" fill="#ffb224" />
+      <circle cx="18" cy="33" r="1.4" fill="#4fd1c5" />
+      {/* arms: down at the sides, or reaching up while climbing */}
+      {mode === "climb" ? (
+        <>
+          <motion.line x1="11" y1="31" x2="6" y2="22" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={reduce ? undefined : { y2: [22, 19, 22] }} transition={{ duration: 0.3, repeat: Infinity }} />
+          <motion.line x1="25" y1="31" x2="30" y2="19" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={reduce ? undefined : { y2: [19, 22, 19] }} transition={{ duration: 0.3, repeat: Infinity }} />
+        </>
+      ) : (
+        <>
+          <motion.line x1="11" y1="31" x2="8" y2="36" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={swing(-1)} transition={t} style={{ transformOrigin: "11px 31px" }} />
+          <motion.line x1="25" y1="31" x2="28" y2="36" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={swing(1)} transition={t} style={{ transformOrigin: "25px 31px" }} />
+        </>
+      )}
+    </g>
   );
 }

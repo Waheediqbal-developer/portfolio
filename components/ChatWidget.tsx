@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { track } from "@vercel/analytics";
 import RobotFace from "./RobotFace";
+import WalkingRobot from "./WalkingRobot";
 
 type Msg = { role: "user" | "assistant"; content: string; sources?: string[]; error?: boolean };
 const SUGGEST = ["What did Waheed do at Turing?", "Which computer vision models has he trained?", "How does the payroll agent avoid mistakes?"];
@@ -68,7 +69,7 @@ export default function ChatWidget() {
         {!open && (
           <motion.button initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ delay: 0.4 }}
             id="chat-launcher" onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex h-16 items-center gap-3 rounded-full border border-line bg-panel/90 px-2.5 sm:pl-3 sm:pr-5 text-[15px] font-medium shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition hover:border-accent/50">
-            <span className="relative grid h-11 w-11 place-items-center"><RobotFace size={44} /><span className="absolute -right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-panel bg-ok" /></span>
+            <span className="relative block h-11 w-11 shrink-0"><span className="absolute -right-0.5 top-0 z-20 h-3 w-3 rounded-full border-2 border-panel bg-ok" /></span><WalkingRobot />
             <span className="hidden sm:inline">Ask about me</span>
           </motion.button>
         )}

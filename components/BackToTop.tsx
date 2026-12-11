@@ -42,8 +42,8 @@ export default function BackToTop() {
       {(show || launching) && (
         <motion.button key="rocket" onClick={launch} aria-label="Back to top"
           initial={{ opacity: 0, y: 16, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.9 }} transition={{ duration: 0.25 }}
-          style={{ right }} className="group fixed bottom-5 z-40 grid h-16 w-16 place-items-center overflow-visible rounded-full border border-line bg-panel/90 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-accent/50">
-          <motion.svg animate={rocket} width="34" height="44" viewBox="0 0 26 34" className="-mt-1.5 overflow-visible" aria-hidden>
+          style={{ right }} className="group fixed bottom-5 z-40 flex h-16 w-16 flex-col items-center justify-center overflow-visible rounded-full sm:w-auto sm:flex-row sm:gap-2 sm:pl-4 sm:pr-5 border border-line bg-panel/90 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-accent/50">
+          <motion.svg animate={rocket} viewBox="0 0 26 34" className="h-8 w-6 overflow-visible sm:-mt-1.5 sm:h-11 sm:w-[34px]" aria-hidden>
             {/* flame: idle flicker on hover, full burn while launching */}
             <g style={{ transformOrigin: "13px 24px" }}
               className={launching ? "rocket-flame rocket-flame-on" : "rocket-flame opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"}>
@@ -59,6 +59,9 @@ export default function BackToTop() {
             <path d="M19 15 L22.5 21.5 L18.8 21 Z" fill="#ffb224" />
             <rect x="9.5" y="20" width="7" height="4" rx="1.2" fill="#9aa3b5" />
           </motion.svg>
+          <span className={`text-[10px] font-medium leading-none text-muted transition sm:text-[15px] sm:text-ink ${launching ? "opacity-0" : ""}`}>
+            <span className="sm:hidden">Top</span><span className="hidden sm:inline">Back to top</span>
+          </span>
           {launching && <span className="rocket-smoke pointer-events-none absolute -bottom-1 left-1/2 h-4 w-8 -translate-x-1/2 rounded-full bg-white/25 blur-md" aria-hidden />}
         </motion.button>
       )}
