@@ -6,67 +6,44 @@ import { SectionHead } from "./Reveal";
 import { GitHubIcon } from "./Icons";
 
 type Repo = { name: string; html_url: string; description: string | null; language: string | null; stargazers_count: number; pushed_at: string; fork: boolean };
-type Day = { date: string; count: number; level: number };
+type Commit = { repo: string; url: string; message: string; date: string };
 
 const LANG: Record<string, string> = { Python: "#4fd1c5", TypeScript: "#7aa2ff", JavaScript: "#f7df73", HTML: "#ff8a5c", "Jupyter Notebook": "#ffb224", CSS: "#b48cff" };
-
-/* Fallback: daily commit counts from GitHub's own public events API (last ~90 days). */
-async function fromEvents(user: string): Promise<{ days: Day[]; total: number }> {
-  const counts: Record<string, number> = {};
-  for (let page = 1; page <= 3; page++) {
-    const r = await fetch(`https://api.github.com/users/${user}/events/public?per_page=100&page=${page}`);
-    if (!r.ok) break;
-    const evs: { type: string; created_at: string; payload: { size?: number; commits?: unknown[] } }[] = await r.json();
-    for (const e of evs) {
-      const day = e.created_at.slice(0, 10);
-      const n = e.type === "PushEvent" ? e.payload.size ?? e.payload.commits?.length ?? 1 : ["CreateEvent", "PullRequestEvent", "IssuesEvent", "ReleaseEvent"].includes(e.type) ? 1 : 0;
-      if (n) counts[day] = (counts[day] || 0) + n;
-    }
-    if (evs.length < 100) break;
-  }
-  const days: Day[] = [];
-  const today = new Date();
-  for (let i = 90; i >= 0; i--) {
-    const d = new Date(today.getTime() - i * 86400000).toISOString().slice(0, 10);
-    const c = counts[d] || 0;
-    days.push({ date: d, count: c, level: c === 0 ? 0 : c < 3 ? 1 : c < 6 ? 2 : c < 10 ? 3 : 4 });
-  }
-  return { days, total: days.reduce((s, d) => s + d.count, 0) };
-}
+const DAY = 86400000;
 
 function ago(iso: string) {
-  const d = Math.round((Date.now() - new Date(iso).getTime()) / 86400000);
-  return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 30 ? `${d} days ago` : `${Math.round(d / 30)} mo ago`;
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
+  if (d <= 0) {
+    const h = Math.floor((Date.now() - new Date(iso).getTime()) / 3600000);
+    return h <= 0 ? "just now" : `${h} h ago`;
+  }
+  return d === 1 ? "yesterday" : d < 30 ? `${d} days ago` : `${Math.round(d / 30)} mo ago`;
 }
 
 export default function GitHubActivity() {
   const [repos, setRepos] = useState<Repo[] | null>(null);
-  const [days, setDays] = useState<Day[] | null>(null);
-  const [total, setTotal] = useState<number | null>(null);
+  const [commits, setCommits] = useState<Commit[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [range, setRange] = useState("last 12 months");
 
   useEffect(() => {
     const u = profile.githubUser;
-    fetch(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((rs: Repo[]) => setRepos(rs.filter((r) => !r.fork)))
-      .catch(() => setFailed(true));
-    fetch(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { if (!d.contributions?.length) throw new Error(); setDays(d.contributions); setTotal(d.total?.lastYear ?? null); })
-      .catch(() => fromEvents(u).then(({ days, total }) => { setDays(days); setTotal(total); setRange("last 90 days"); }).catch(() => setDays([])));
+    (async () => {
+      try {
+        const r = await fetch(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`);
+        if (!r.ok) throw new Error();
+        const rs: Repo[] = (await r.json()).filter((x: Repo) => !x.fork);
+        setRepos(rs);
+        const recent = rs.filter((x) => Date.now() - new Date(x.pushed_at).getTime() < 30 * DAY).slice(0, 6);
+        const lists = await Promise.all(recent.map(async (repo) => {
+          const res = await fetch(`https://api.github.com/repos/${u}/${repo.name}/commits?per_page=30&since=${new Date(Date.now() - 30 * DAY).toISOString()}`);
+          if (!res.ok) return [];
+          const cs: { html_url: string; commit: { message: string; author: { date: string } } }[] = await res.json();
+          return cs.map((c) => ({ repo: repo.name, url: c.html_url, message: c.commit.message.split("\n")[0], date: c.commit.author.date }));
+        }));
+        setCommits(lists.flat().sort((x, y) => y.date.localeCompare(x.date)));
+      } catch { setFailed(true); setCommits([]); }
+    })();
   }, []);
-
-  const weeks = useMemo(() => {
-    if (!days?.length) return [];
-    const out: Day[][] = [];
-    const first = new Date(days[0].date).getDay();
-    let w: (Day | null)[] = Array(first).fill(null);
-    for (const d of days) { w.push(d); if (w.length === 7) { out.push(w as Day[]); w = []; } }
-    if (w.length) out.push(w as Day[]);
-    return out;
-  }, [days]);
 
   const langs = useMemo(() => {
     const c: Record<string, number> = {};
@@ -74,10 +51,10 @@ export default function GitHubActivity() {
     return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 4);
   }, [repos]);
 
-  const active = days?.length ? days.filter((d) => d.count > 0).length : days ? "–" : null;
+  const active30 = repos?.filter((r) => Date.now() - new Date(r.pushed_at).getTime() < 30 * DAY).length ?? null;
   const statItems = [
-    [`Contributions, ${range}`, days && !days.length ? "–" : total],
-    ["Active days", active],
+    ["Commits, last 30 days", commits ? commits.length : null],
+    ["Projects active this month", active30],
     ["Public repositories", repos?.length ?? null],
     ["Last push", repos?.length ? ago(repos[0].pushed_at) : null],
   ] as const;
@@ -88,7 +65,7 @@ export default function GitHubActivity() {
       <div className="card overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <a href={profile.github} className="flex items-center gap-2.5 font-medium hover:text-accent"><GitHubIcon /> {profile.githubUser}</a>
-          <span className="flex items-center gap-2 text-xs text-muted"><span className={`h-1.5 w-1.5 rounded-full ${failed ? "bg-muted" : "animate-pulse bg-ok"}`} />{failed ? "GitHub is rate-limiting this browser; showing what loaded" : "live"}</span>
+          <span className="flex items-center gap-2 text-xs text-muted"><span className={`h-1.5 w-1.5 rounded-full ${failed ? "bg-muted" : "animate-pulse bg-ok"}`} />{failed ? "GitHub is rate-limiting this browser right now" : "live"}</span>
         </div>
         <dl className="grid grid-cols-2 border-b border-line md:grid-cols-4">
           {statItems.map(([k, v], i) => (
@@ -100,24 +77,22 @@ export default function GitHubActivity() {
         </dl>
         <div className="grid gap-0 lg:grid-cols-[1.5fr_1fr]">
           <div className="border-b border-line p-6 lg:border-b-0 lg:border-r">
-            <p className="mb-4 text-sm text-muted">Contributions, {range}</p>
-            {weeks.length ? (
-              <div className="overflow-x-auto pb-2">
-                <div className="flex gap-[3px]" style={{ minWidth: weeks.length * 13 }}>
-                  {weeks.map((w, i) => (
-                    <motion.div key={i} className="flex flex-col gap-[3px]" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.012 }}>
-                      {Array.from({ length: 7 }).map((_, j) => {
-                        const d = w[j];
-                        const shades = ["rgba(255,255,255,0.05)", "rgba(255,178,36,0.28)", "rgba(255,178,36,0.5)", "rgba(255,178,36,0.75)", "#ffb224"];
-                        return <span key={j} title={d ? `${d.count} contribution${d.count === 1 ? "" : "s"} on ${d.date}` : ""} className="h-[10px] w-[10px] rounded-[2px]" style={{ background: d ? shades[d.level] : "transparent" }} />;
-                      })}
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            ) : days ? <p className="text-sm text-muted">The contribution calendar is unavailable right now.</p> : <div className="h-[100px] animate-pulse rounded-lg bg-white/[0.03]" />}
+            <p className="mb-3 text-sm text-muted">Latest commits</p>
+            <ul className="space-y-0.5">
+              {(commits ?? []).slice(0, 7).map((c, i) => (
+                <motion.li key={c.url} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
+                  <a href={c.url} target="_blank" rel="noopener" className="-mx-3 grid grid-cols-[auto_1fr_auto] items-baseline gap-3 rounded-lg px-3 py-2 transition hover:bg-white/[0.04]">
+                    <span className="h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-accent" />
+                    <span className="min-w-0"><span className="block truncate text-[15px]">{c.message}</span><span className="text-xs text-muted">{c.repo}</span></span>
+                    <span className="whitespace-nowrap text-xs text-muted">{ago(c.date)}</span>
+                  </a>
+                </motion.li>
+              ))}
+              {commits === null && Array.from({ length: 5 }).map((_, i) => <li key={i} className="h-11 animate-pulse rounded-lg bg-white/[0.03]" />)}
+              {commits?.length === 0 && <li className="text-sm text-muted">Recent commits couldn&apos;t be loaded right now.</li>}
+            </ul>
             {langs.length > 0 && (
-              <div className="mt-6">
+              <div className="mt-6 border-t border-line pt-5">
                 <p className="mb-2 text-sm text-muted">Languages across repositories</p>
                 <div className="flex flex-wrap gap-4 text-sm">
                   {langs.map(([l, n]) => <span key={l} className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: LANG[l] || "#8b97a9" }} />{l} <span className="text-muted">{n}</span></span>)}
