@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { projects, type Category, type Project } from "@/data/content";
@@ -11,7 +12,7 @@ const FILTERS: ("All" | Category)[] = ["All", "Agents", "LLM & RAG", "Computer v
 function Links({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {p.demo && <a href={p.demo} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:bg-white">Live demo <ArrowIcon className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>}
+      {p.demo && <Link href={p.demo} className="group inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:bg-white">Try it <ArrowIcon className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" /></Link>}
       {p.code && <a href={p.code} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-muted"><GitHubIcon className="h-4 w-4" /> Code</a>}
     </div>
   );
@@ -36,17 +37,17 @@ function Featured({ p }: { p: Project }) {
     <article className="card group overflow-hidden">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col border-b border-line bg-panel-2/60 lg:border-b-0 lg:border-r">
-          <a href={p.demo || p.code} target="_blank" rel="noopener" className="block overflow-hidden" aria-label={`Open the ${p.title} demo`}>
+          <Link href={p.demo || "#projects"} className="block overflow-hidden" aria-label={`Try the ${p.title} demo`}>
             <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-white/10" /><span className="h-2.5 w-2.5 rounded-full bg-white/10" /><span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-              <span className="ml-3 truncate font-mono text-[11px] text-muted">{(p.demo || "").replace("https://", "")}</span>
+              <span className="ml-3 truncate font-mono text-[11px] text-muted">waheed-iqbal.vercel.app{p.demo}</span>
             </div>
             {p.image && (
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
                 <Image src={p.image} alt={`Screenshot of ${p.title}`} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
               </div>
             )}
-          </a>
+          </Link>
           <div className="flex flex-1 flex-col justify-between gap-5 p-6">
             {p.metric && (
               <div>
@@ -97,7 +98,7 @@ export default function Projects() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <SectionHead id="projects" title="Projects, with the numbers to back them." intro="Every project has a live demo or open code, and every result comes from a test you can rerun." />
+      <SectionHead id="projects" title="Projects, with the numbers to back them." intro="Every project has a live demo or open code, and every result comes from a test you can rerun. The demos run right here on this site." />
       <LayoutGroup>
         <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
           {FILTERS.map((f) => (

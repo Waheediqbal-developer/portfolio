@@ -5,7 +5,7 @@ import { profile } from "@/data/content";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
 const links = [
-  ["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["experience", "Experience"], ["github", "GitHub"], ["contact", "Contact"],
+  ["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"],
 ] as const;
 
 export default function Nav() {
@@ -28,7 +28,7 @@ export default function Nav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? "border-b border-line bg-bg/75 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8" aria-label="Main">
-        <a href="#top" className="group flex items-center gap-2.5 font-semibold tracking-tight">
+        <a href="/#top" className="group flex items-center gap-2.5 font-semibold tracking-tight">
           <span className="relative grid h-7 w-7 place-items-center rounded-md border border-accent/60 text-[13px] text-accent">
             W
             <span className="absolute -left-px -top-px h-2 w-2 border-l-2 border-t-2 border-accent" aria-hidden />
@@ -38,7 +38,7 @@ export default function Nav() {
         </a>
         <div className="hidden items-center gap-1 md:flex">
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${active === id ? "text-ink" : "text-muted hover:text-ink"}`}>
+            <a key={id} href={`/#${id}`} className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${active === id ? "text-ink" : "text-muted hover:text-ink"}`}>
               {active === id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-white/[0.06]" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
               <span className="relative">{label}</span>
             </a>
@@ -55,7 +55,7 @@ export default function Nav() {
         {open && (
           <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="border-b border-line bg-bg/95 px-5 pb-5 backdrop-blur-xl md:hidden">
             {links.map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="block border-t border-line py-3 text-muted first:border-t-0">{label}</a>
+              <a key={id} href={`/#${id}`} onClick={() => setOpen(false)} className="block border-t border-line py-3 text-muted first:border-t-0">{label}</a>
             ))}
           </motion.div>
         )}

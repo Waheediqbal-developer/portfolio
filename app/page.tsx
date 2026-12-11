@@ -5,7 +5,7 @@ import About from "@/components/About";
 import Pipeline from "@/components/Pipeline";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
-import GitHubActivity from "@/components/GitHubActivity";
+import GitHubCard from "@/components/GitHubCard";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
@@ -21,7 +21,7 @@ export default function Home() {
         <Pipeline />
         <Projects />
         <Experience />
-        <GitHubActivity />
+        <GitHubCard />
         <Contact />
       </main>
       <Footer />

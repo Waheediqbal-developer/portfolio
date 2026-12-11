@@ -74,26 +74,12 @@ export type Project = {
   metric?: { value: string; label: string };
   stack: string[];
   demo?: string;
+  model?: string;
   code?: string;
   featured?: boolean;
 };
 
 export const projects: Project[] = [
-  {
-    id: "payroll",
-    title: "Payroll agent",
-    tagline: "Payroll that checks itself before anyone is paid.",
-    category: "Agents",
-    image: "/img/payroll.webp",
-    problem: "Month-end pay for a remote team means matching every logged task against the client's approval reports by hand. One payment recorded twice adds a whole extra month of pay.",
-    built: "A tool-calling agent that reads the client's reports from its own inbox, checks every task (including shared accounts) and explains each difference down to the sheet row. Paying and emailing sit behind an Approve button the model cannot press.",
-    result: "Found all 14 known problems in the demo data and 98.6% of injected mistakes, with zero false alarms. Nothing is paid or sent without approval.",
-    metric: { value: "98.6%", label: "injected mistakes caught" },
-    stack: ["Tool calling", "Groq + Gemini", "FastAPI", "pytest", "Vercel"],
-    demo: "https://payroll-agent-phi.vercel.app",
-    code: "https://github.com/Waheediqbal-developer/payroll-agent",
-    featured: true,
-  },
   {
     id: "dental",
     title: "Tooth segmentation on X-rays",
@@ -105,8 +91,24 @@ export const projects: Project[] = [
     result: "98% of teeth found, 0.94 mask mAP@50, 89.5% numbered correctly and zero left-right mistakes. The small model matched the large ones at half the size.",
     metric: { value: "98%", label: "of teeth found" },
     stack: ["PyTorch", "YOLO26", "ONNX Runtime Web", "OpenCV"],
-    demo: "https://waheediqbal-developer.github.io/dental-xray-segmentation/",
+    demo: "/work/dental-xray",
+    model: "https://huggingface.co/Waheed007/dental-teeth-yolo26s-seg",
     code: "https://github.com/Waheediqbal-developer/dental-xray-segmentation",
+    featured: true,
+  },
+  {
+    id: "payroll",
+    title: "Payroll agent",
+    tagline: "Payroll that checks itself before anyone is paid.",
+    category: "Agents",
+    image: "/img/payroll.webp",
+    problem: "Month-end pay for a remote team means matching every logged task against the client's approval reports by hand. One payment recorded twice adds a whole extra month of pay.",
+    built: "A tool-calling agent that reads the client's reports from its own inbox, checks every task (including shared accounts) and explains each difference down to the sheet row. Paying and emailing sit behind an Approve button the model cannot press.",
+    result: "Found all 14 known problems in the demo data and 98.6% of injected mistakes, with zero false alarms. Nothing is paid or sent without approval.",
+    metric: { value: "98.6%", label: "injected mistakes caught" },
+    stack: ["Tool calling", "Groq + Gemini", "FastAPI", "pytest", "Vercel"],
+    demo: "/work/payroll-agent",
+    code: "https://github.com/Waheediqbal-developer/payroll-agent",
     featured: true,
   },
   {
@@ -120,7 +122,7 @@ export const projects: Project[] = [
     result: "Reranking lifted retrieval of the right passage from 81% to 92% on a 30-question test set, measured in CI. Questions outside the papers are declined.",
     metric: { value: "92%", label: "evidence in top 5" },
     stack: ["BM25 + embeddings", "Cross-encoder", "FastAPI", "GitHub Actions"],
-    demo: "https://paperlens-delta.vercel.app",
+    demo: "/work/paperlens",
     code: "https://github.com/Waheediqbal-developer/paperlens",
     featured: true,
   },
