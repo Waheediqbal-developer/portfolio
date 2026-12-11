@@ -158,7 +158,7 @@ export default function PayrollDemo() {
                       {issues.length ? issues.map((i, k) => (
                         <div key={k} className="flex flex-col gap-2 border-t border-dashed border-line py-3 first:border-0 sm:flex-row sm:justify-between">
                           <div><p className={`font-medium ${i.done ? "text-muted line-through decoration-white/20" : ""}`}>{i.title}</p><p className="mt-0.5 max-w-xl text-sm text-muted">{i.detail}</p></div>
-                          <div className="flex shrink-0 gap-1.5">{i.acts?.map(([t, id, dec]) => <button key={t} onClick={() => decide(id, dec)} className="rounded-lg border border-line px-2.5 py-1 text-xs font-medium transition hover:border-muted">{t}</button>)}</div>
+                          <div className="flex shrink-0 gap-1.5 self-start">{i.acts?.map(([t, id, dec]) => <button key={t} onClick={() => decide(id, dec)} className="rounded-lg border border-line px-2.5 py-1 text-xs font-medium transition hover:border-muted">{t}</button>)}</div>
                         </div>
                       )) : <p className="py-2 text-sm text-muted">{l.tasks} approved tasks, all matching the client&apos;s report.</p>}
                       {notes.length > 0 && <details className="border-t border-dashed border-line pt-3 text-sm text-muted"><summary className="cursor-pointer">{notes.length} note{notes.length > 1 ? "s" : ""} for the sheet</summary>{notes.map((n, k) => <p key={k} className="mt-1.5">{n.note}</p>)}</details>}

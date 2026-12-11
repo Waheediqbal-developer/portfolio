@@ -26,9 +26,9 @@ export default function WorkPage({ id, children, note }: { id: string; children:
         </div>
         {note && <p className="mt-6 max-w-3xl text-sm text-muted">{note}</p>}
 
-        <div className="mt-8">{children}</div>
+        <div id="demo" className="mt-8 scroll-mt-24">{children}</div>
 
-        <section className="mt-14 grid gap-8 border-t border-line pt-10 md:grid-cols-3">
+        <section id="case-study" className="mt-14 grid scroll-mt-24 gap-8 border-t border-line pt-10 md:grid-cols-3">
           {([["The problem", p.problem], ["What I built", p.built], ["Result", p.result]] as const).map(([k, v]) => (
             <div key={k}>
               <h2 className={`text-sm font-semibold ${k === "Result" ? "text-accent" : "text-muted"}`}>{k}</h2>

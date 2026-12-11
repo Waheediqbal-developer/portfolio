@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { profile, services } from "@/data/content";
 import { SectionHead } from "./Reveal";
+import ContactForm from "./ContactForm";
 import { CopyIcon, GitHubIcon, HFIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "./Icons";
 
 export default function Contact() {
@@ -36,17 +36,9 @@ export default function Contact() {
           </div>
         </div>
         <div>
-          <p className="mb-4 font-medium">How can I help?</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {services.map((s, i) => (
-              <motion.a key={s.title} href={wa(s.ask)} target="_blank" rel="noopener" className="card group flex flex-col gap-2 p-5 transition-colors hover:border-accent/40"
-                initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.5 }}>
-                <span className="flex items-center justify-between font-semibold">{s.title}<span className="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent">→</span></span>
-                <span className="text-sm leading-relaxed text-muted">{s.text}</span>
-              </motion.a>
-            ))}
-          </div>
-          <p className="mt-4 text-sm text-muted">Each card opens WhatsApp with a short message ready to send.</p>
+          <p className="mb-4 font-medium">Send me a message</p>
+          <ContactForm />
+          <p className="mt-4 text-sm text-muted">Prefer WhatsApp? {services.map((sv, i) => <span key={sv.title}>{i > 0 && " · "}<a href={wa(sv.ask)} target="_blank" rel="noopener" className="underline decoration-line underline-offset-4 hover:text-ink">{sv.title.toLowerCase()}</a></span>)}</p>
         </div>
       </div>
     </section>

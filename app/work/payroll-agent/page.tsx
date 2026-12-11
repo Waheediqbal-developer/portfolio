@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import WorkPage from "@/components/WorkPage";
 import PayrollDemo from "@/components/demos/PayrollDemo";
 
-export const metadata: Metadata = { title: "Payroll agent · Waheed Iqbal", description: "A pay run for a fictional remote team, checked against the client's approved hours before anyone is paid." };
+export const metadata: Metadata = { alternates: { canonical: "/work/payroll-agent" }, title: "Payroll agent · Waheed Iqbal", description: "A pay run for a fictional remote team, checked against the client's approved hours before anyone is paid." };
 
 export default function Page() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import WorkPage from "@/components/WorkPage";
 import DentalDemo from "@/components/demos/DentalDemo";
 
-export const metadata: Metadata = { title: "Tooth segmentation on X-rays · Waheed Iqbal", description: "Find, outline and number every tooth on a panoramic X-ray, running entirely in your browser." };
+export const metadata: Metadata = { alternates: { canonical: "/work/dental-xray" }, title: "Tooth segmentation on X-rays · Waheed Iqbal", description: "Find, outline and number every tooth on a panoramic X-ray, running entirely in your browser." };
 
 export default function Page() {
   return (

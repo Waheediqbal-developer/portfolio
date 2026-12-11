@@ -40,3 +40,13 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Project preview: original X-ray, then the model's output, on a slow loop. */
+@keyframes preview-swap { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes preview-text { 0%, 44% { content: "original X-ray"; } 45%, 94% { content: "model output · 31 teeth"; } 95%, 100% { content: "original X-ray"; } }
+.preview-after { animation: preview-swap 7s ease-in-out infinite; }
+.preview-label::after { content: "original X-ray"; animation: preview-text 7s step-end infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .preview-after { animation: none; opacity: 1; }
+  .preview-label::after { animation: none; content: "model output · 31 teeth"; }
+}

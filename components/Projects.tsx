@@ -12,7 +12,8 @@ const FILTERS: ("All" | Category)[] = ["All", "Agents", "LLM & RAG", "Computer v
 function Links({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {p.demo && <Link href={p.demo} className="group inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:bg-white">Try it <ArrowIcon className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" /></Link>}
+      {p.demo && <Link href={p.demo} data-track="demo_open" data-project={p.id} className="group/btn inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:bg-white">Try live demo <ArrowIcon className="h-3.5 w-3.5 transition group-hover/btn:translate-x-0.5" /></Link>}
+      {p.demo && <Link href={`${p.demo}#case-study`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-muted">View case study</Link>}
       {p.code && <a href={p.code} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-muted"><GitHubIcon className="h-4 w-4" /> Code</a>}
     </div>
   );
@@ -34,7 +35,7 @@ function Story({ p }: { p: Project }) {
 
 function Featured({ p }: { p: Project }) {
   return (
-    <article className="card group overflow-hidden">
+    <article className="card group overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:border-accent/40">
       <div className="grid lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col border-b border-line bg-panel-2/60 lg:border-b-0 lg:border-r">
           <Link href={p.demo || "#projects"} className="block overflow-hidden" aria-label={`Try the ${p.title} demo`}>
@@ -42,9 +43,15 @@ function Featured({ p }: { p: Project }) {
               <span className="h-2.5 w-2.5 rounded-full bg-white/10" /><span className="h-2.5 w-2.5 rounded-full bg-white/10" /><span className="h-2.5 w-2.5 rounded-full bg-white/10" />
               <span className="ml-3 truncate font-mono text-[11px] text-muted">waheed-iqbal.vercel.app{p.demo}</span>
             </div>
-            {p.image && (
+            {p.preview ? (
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-black">
+                <Image src={p.preview.before} alt={`${p.title}: original X-ray`} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-contain transition duration-500 group-hover:scale-[1.02]" />
+                <Image src={p.preview.after} alt={`${p.title}: teeth outlined and numbered by the model`} fill sizes="(max-width: 1024px) 100vw, 540px" className="preview-after object-contain transition duration-500 group-hover:scale-[1.02]" />
+                <span className="preview-label absolute bottom-3 left-3 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-ink/90 backdrop-blur" aria-hidden />
+              </div>
+            ) : p.image && (
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-                <Image src={p.image} alt={`Screenshot of ${p.title}`} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
+                <Image src={p.image} alt={`Screenshot of ${p.title}`} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
               </div>
             )}
           </Link>

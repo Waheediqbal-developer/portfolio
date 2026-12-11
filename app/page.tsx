@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Pipeline from "@/components/Pipeline";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Achievements from "@/components/Achievements";
 import GitHubCard from "@/components/GitHubCard";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -17,10 +18,11 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <About />
-        <Pipeline />
         <Projects />
+        <Pipeline />
         <Experience />
+        <Achievements />
+        <About />
         <GitHubCard />
         <Contact />
       </main>

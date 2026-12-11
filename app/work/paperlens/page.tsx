@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import WorkPage from "@/components/WorkPage";
 import PaperLensDemo from "@/components/demos/PaperLensDemo";
 
-export const metadata: Metadata = { title: "PaperLens · Waheed Iqbal", description: "Ask a question about ten landmark AI papers and get an answer cited to the exact page." };
+export const metadata: Metadata = { alternates: { canonical: "/work/paperlens" }, title: "PaperLens · Waheed Iqbal", description: "Ask a question about ten landmark AI papers and get an answer cited to the exact page." };
 
 export default function Page() {
   return (

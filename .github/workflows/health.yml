@@ -1,0 +1,17 @@
+name: Demo health check
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 08:17 in Pakistan
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site and every demo
+        run: |
+          # Free hosting can be slow to wake up, so retry once before failing.
+          ./scripts/health-check.sh || { echo "Retrying in 60 s"; sleep 60; ./scripts/health-check.sh; }

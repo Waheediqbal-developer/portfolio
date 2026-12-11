@@ -14,9 +14,9 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "4", label: "AI apps live, with code" },
+  { value: "4", label: "live AI apps, with code" },
   { value: "300+", label: "students taught AI" },
-  { value: "1 yr", label: "LLM training and evals" },
+  { value: "2nd", label: "of 53, deep learning bootcamp" },
 ];
 
 export const about = {
@@ -26,7 +26,7 @@ export const about = {
   ],
   facts: [
     ["Based in", "Islamabad, Pakistan"],
-    ["Now", "Turing (LLM evals) · GIK Institute (AI labs)"],
+    ["Now", "Turing (LLM evals), GIK Institute (Lab Engineer)"],
     ["Degree", "BS Software Engineering, CGPA 3.68"],
     ["Looking for", "AI engineering roles, onsite or remote"],
   ] as [string, string][],
@@ -75,6 +75,7 @@ export type Project = {
   stack: string[];
   demo?: string;
   model?: string;
+  preview?: { before: string; after: string };
   code?: string;
   featured?: boolean;
 };
@@ -86,6 +87,7 @@ export const projects: Project[] = [
     tagline: "Finds, outlines and numbers every tooth, in the browser.",
     category: "Computer vision",
     image: "/img/dental.webp",
+    preview: { before: "/img/dental-before.webp", after: "/img/dental-after.webp" },
     problem: "Charting teeth on panoramic X-rays is slow, and generic detectors confuse left and right teeth, which changes their number.",
     built: "Compared YOLO26s, YOLO26m and YOLO11m segmentation on 598 annotated X-rays with my own tooth-level evaluation. Exported to ONNX and compressed to 21 MB so it runs entirely in the browser.",
     result: "98% of teeth found, 0.94 mask mAP@50, 89.5% numbered correctly and zero left-right mistakes. The small model matched the large ones at half the size.",
@@ -94,21 +96,6 @@ export const projects: Project[] = [
     demo: "/work/dental-xray",
     model: "https://huggingface.co/Waheed007/dental-teeth-yolo26s-seg",
     code: "https://github.com/Waheediqbal-developer/dental-xray-segmentation",
-    featured: true,
-  },
-  {
-    id: "payroll",
-    title: "Payroll agent",
-    tagline: "Payroll that checks itself before anyone is paid.",
-    category: "Agents",
-    image: "/img/payroll.webp",
-    problem: "Month-end pay for a remote team means matching every logged task against the client's approval reports by hand. One payment recorded twice adds a whole extra month of pay.",
-    built: "A tool-calling agent that reads the client's reports from its own inbox, checks every task (including shared accounts) and explains each difference down to the sheet row. Paying and emailing sit behind an Approve button the model cannot press.",
-    result: "Found all 14 known problems in the demo data and 98.6% of injected mistakes, with zero false alarms. Nothing is paid or sent without approval.",
-    metric: { value: "98.6%", label: "injected mistakes caught" },
-    stack: ["Tool calling", "Groq + Gemini", "FastAPI", "pytest", "Vercel"],
-    demo: "/work/payroll-agent",
-    code: "https://github.com/Waheediqbal-developer/payroll-agent",
     featured: true,
   },
   {
@@ -124,6 +111,21 @@ export const projects: Project[] = [
     stack: ["BM25 + embeddings", "Cross-encoder", "FastAPI", "GitHub Actions"],
     demo: "/work/paperlens",
     code: "https://github.com/Waheediqbal-developer/paperlens",
+    featured: true,
+  },
+  {
+    id: "payroll",
+    title: "Payroll agent",
+    tagline: "Payroll that checks itself before anyone is paid.",
+    category: "Agents",
+    image: "/img/payroll.webp",
+    problem: "Month-end pay for a remote team means matching every logged task against the client's approval reports by hand. One payment recorded twice adds a whole extra month of pay.",
+    built: "A tool-calling agent that reads the client's reports from its own inbox, checks every task (including shared accounts) and explains each difference down to the sheet row. Paying and emailing sit behind an Approve button the model cannot press.",
+    result: "Found all 14 known problems in the demo data and 98.6% of injected mistakes, with zero false alarms. Nothing is paid or sent without approval.",
+    metric: { value: "98.6%", label: "injected mistakes caught" },
+    stack: ["Tool calling", "Groq + Gemini", "FastAPI", "pytest", "Vercel"],
+    demo: "/work/payroll-agent",
+    code: "https://github.com/Waheediqbal-developer/payroll-agent",
     featured: true,
   },
   {
@@ -162,19 +164,25 @@ export const projects: Project[] = [
 export const experience = [
   {
     when: "Dec 2025 – now",
+    short: "Turing",
+    hue: "#4fd1c5",
     title: "LLM training and evaluation",
     org: "Turing · remote",
+    skills: ["LLM evaluation", "Agent trajectories", "Rubric design", "Multimodal data"],
     points: [
       "LLM S3 Annotator (OpenClaw Trajectory Specialist): reviewed AI agent trajectories against hard-fail criteria and scoring rubrics.",
       "LLM Trainer, Computer Usage Data Collection: produced computer-use demonstrations for training software-operating agents.",
       "AI Quality Analyst (Personalization): quality-checked LLM outputs for personalization tasks.",
-      "Google DeepMind \"Step by step Astra\": data work for a multimodal assistant.",
+      "Google DeepMind project, assigned through Turing: data work for a multimodal assistant.",
       "MBPI Context Learning Benchmark: designed model-breaking tasks that force LLMs to reason from context, not memory.",
     ],
   },
   {
     when: "Sep 2024 – now",
-    title: "Lab Engineer, AI",
+    short: "GIK Institute",
+    hue: "#ffb224",
+    title: "Lab Engineer",
+    skills: ["Deep learning", "Generative AI", "Agentic AI", "Course tooling"],
     org: "GIK Institute · Topi",
     points: [
       "Run coding labs in AI/ML, deep neural networks, generative AI and agentic AI for 300+ students.",
@@ -184,10 +192,30 @@ export const experience = [
   },
   {
     when: "Jul – Aug 2024",
+    short: "Bootcamp",
+    hue: "#a78bfa",
     title: "Deep learning bootcamp, 2nd of 53",
+    skills: ["CNNs", "YOLO", "LLM fine-tuning", "Forecasting"],
     org: "GIK Institute and Asher Aziz Foundation",
     points: ["Intensive bootcamp on CNNs, YOLO, LLMs, fine-tuning and deployment; PKR 60,000 prize for the final project."],
   },
+  {
+    when: "2020 – 2024",
+    short: "BS degree",
+    hue: "#60a5fa",
+    title: "BS Software Engineering",
+    org: "Virtual University of Pakistan",
+    skills: ["Software engineering", "Machine learning", "Web development"],
+    points: ["Graduated with a CGPA of 3.68 / 4.0. Final year project: age and gender detection, 92% test accuracy."],
+  },
+];
+
+export const achievements = [
+  { value: "2nd of 53", text: "in the GIK Institute deep learning bootcamp, with a PKR 60,000 prize", href: "#experience" },
+  { value: "300+", text: "students taught in AI, deep learning, generative AI and agentic AI labs", href: "#experience" },
+  { value: "81% → 92%", text: "retrieval of the right passage in PaperLens after adding reranking", href: "/work/paperlens" },
+  { value: "0", text: "left-right numbering mistakes from the tooth segmentation model, with 98% of teeth found", href: "/work/dental-xray" },
+  { value: "98.6%", text: "of injected payroll mistakes caught by the agent, with zero false alarms", href: "/work/payroll-agent" },
 ];
 
 export const education = [

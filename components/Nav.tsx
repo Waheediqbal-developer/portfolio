@@ -5,7 +5,7 @@ import { profile } from "@/data/content";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
 const links = [
-  ["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["experience", "Experience"], ["contact", "Contact"],
+  ["projects", "Projects"], ["skills", "Skills"], ["experience", "Experience"], ["about", "About"], ["contact", "Contact"],
 ] as const;
 
 export default function Nav() {
