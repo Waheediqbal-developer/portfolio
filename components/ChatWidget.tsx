@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { track } from "@vercel/analytics";
+import RobotFace from "./RobotFace";
 
 type Msg = { role: "user" | "assistant"; content: string; sources?: string[]; error?: boolean };
 const SUGGEST = ["What did Waheed do at Turing?", "Which computer vision models has he trained?", "How does the payroll agent avoid mistakes?"];
@@ -67,7 +68,7 @@ export default function ChatWidget() {
         {!open && (
           <motion.button initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ delay: 0.4 }}
             onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-line bg-panel/90 p-2.5 sm:py-2.5 sm:pl-3 sm:pr-4 text-sm font-medium shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition hover:border-accent/50">
-            <span className="relative grid h-7 w-7 place-items-center rounded-full bg-accent text-[13px] font-bold text-[#111]">AI<span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-panel bg-ok" /></span>
+            <span className="relative grid h-8 w-8 place-items-center"><RobotFace size={32} /><span className="absolute -right-0.5 top-0 h-2.5 w-2.5 rounded-full border-2 border-panel bg-ok" /></span>
             <span className="hidden sm:inline">Ask about me</span>
           </motion.button>
         )}
@@ -78,7 +79,7 @@ export default function ChatWidget() {
             initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.97 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-3 bottom-3 z-50 flex max-h-[min(640px,calc(100vh-24px))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[400px]">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <div><p className="font-semibold">Ask about Waheed</p><p className="text-xs text-muted">Answers come from my CV and projects, with sources.</p></div>
+              <div className="flex items-center gap-3"><RobotFace size={36} /><div><p className="font-semibold">Ask about Waheed</p><p className="text-xs text-muted">Answers come from my CV and projects, with sources.</p></div></div>
               <button onClick={() => setOpen(false)} className="rounded-lg p-1.5 text-xl leading-none text-muted hover:text-ink" aria-label="Close">×</button>
             </div>
             <div ref={log} className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">

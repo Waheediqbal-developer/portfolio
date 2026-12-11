@@ -4,6 +4,7 @@ import { projects } from "@/data/content";
 import Background from "./Background";
 import Nav from "./Nav";
 import Footer from "./Footer";
+import BackToTop from "@/components/BackToTop";
 import ChatWidget from "./ChatWidget";
 import { GitHubIcon, HFIcon } from "./Icons";
 
@@ -54,6 +55,7 @@ export default function WorkPage({ id, children, note }: { id: string; children:
         </nav>
       </main>
       <Footer />
+      <BackToTop />
       <ChatWidget />
     </>
   );

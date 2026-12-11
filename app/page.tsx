@@ -9,6 +9,7 @@ import Achievements from "@/components/Achievements";
 import GitHubCard from "@/components/GitHubCard";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import ChatWidget from "@/components/ChatWidget";
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
       <ChatWidget />
     </>
   );
