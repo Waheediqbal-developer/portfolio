@@ -20,7 +20,7 @@ export default function GitHubCard() {
             <GitHubIcon className="h-8 w-8" />
             <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">All of the code is open.</h2>
             <p className="mt-3 max-w-md text-muted">Each project has its tests, evaluation scripts and a README that explains how to reproduce the numbers on this page.</p>
-            <a href={profile.github} target="_blank" rel="noopener" className="group mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-bg transition hover:bg-white">
+            <a href={profile.github} target="_blank" rel="noopener" className="btn-fx btn-glow-ink group mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-bg hover:bg-white">
               See my GitHub <ArrowIcon className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>

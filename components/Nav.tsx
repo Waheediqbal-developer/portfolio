@@ -44,8 +44,8 @@ export default function Nav() {
             </a>
           ))}
           <span className="mx-2 h-4 w-px bg-line" aria-hidden />
-          <a href={profile.github} className="p-2 text-muted hover:text-ink" aria-label="GitHub"><GitHubIcon /></a>
-          <a href={profile.linkedin} className="p-2 text-muted hover:text-ink" aria-label="LinkedIn"><LinkedInIcon /></a>
+          <a href={profile.github} target="_blank" rel="noopener" className="brand brand-github rounded-lg border border-transparent p-2 text-muted" aria-label="GitHub"><GitHubIcon /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener" className="brand brand-linkedin rounded-lg border border-transparent p-2 text-muted" aria-label="LinkedIn"><LinkedInIcon /></a>
         </div>
         <button className="rounded-lg p-2 text-muted md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>

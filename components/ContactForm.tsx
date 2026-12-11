@@ -39,7 +39,7 @@ export default function ContactForm() {
       <label className="grid gap-1.5 text-sm sm:col-span-2"><span className="text-muted">Message</span><textarea name="message" required minLength={10} maxLength={3000} rows={5} className={`${input} resize-y`} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-        <button disabled={st.kind === "sending"} className="rounded-xl bg-accent px-5 py-2.5 font-semibold text-[#111] transition hover:brightness-110 disabled:opacity-60">{st.kind === "sending" ? "Sending…" : "Send message"}</button>
+        <button disabled={st.kind === "sending"} className="btn-fx btn-glow-accent rounded-xl bg-accent px-5 py-2.5 font-semibold text-[#111] disabled:opacity-60">{st.kind === "sending" ? "Sending…" : "Send message"}</button>
         {st.kind === "error" && <p role="alert" className="text-sm text-red-400">{st.text}</p>}
         {st.kind !== "error" && <p className="text-xs text-muted">Your details are only used to reply to you.</p>}
       </div>

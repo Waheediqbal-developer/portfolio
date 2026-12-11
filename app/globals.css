@@ -15,7 +15,7 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--color-bg); }
-body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+body { background: transparent; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
 ::selection { background: var(--color-accent); color: #111; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
 
@@ -59,3 +59,40 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 .rocket-flame-on { opacity: 1; animation: flame-burn 0.12s ease-in-out infinite; }
 .rocket-smoke { animation: smoke-puff 0.8s ease-out forwards; }
 @media (prefers-reduced-motion: reduce) { .rocket-flame, .rocket-flame-on, .rocket-smoke { animation: none; } }
+
+/* Buttons: lift, grow slightly and glow on hover; press down on click. */
+.btn-fx { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s, background-color 0.22s, border-color 0.22s, color 0.22s, filter 0.22s; }
+@media (hover: hover) {
+  .btn-fx:hover { transform: translateY(-2px) scale(1.04); }
+  .btn-glow-ink:hover { box-shadow: 0 10px 28px -10px rgba(237, 241, 248, 0.55); }
+  .btn-glow-accent:hover { box-shadow: 0 10px 30px -8px rgba(255, 178, 36, 0.65); filter: brightness(1.08); }
+  .btn-glow-line:hover { box-shadow: 0 10px 26px -12px rgba(79, 209, 197, 0.55); border-color: rgba(79, 209, 197, 0.6); color: #fff; }
+}
+.btn-fx:active { transform: translateY(0) scale(0.97); }
+
+/* Social icons take their own brand colours and grow on hover. */
+.brand { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+@media (hover: hover) {
+  .brand:hover { transform: scale(1.18); }
+  .brand-linkedin:hover { color: #fff; background-color: #0a66c2; border-color: #0a66c2; box-shadow: 0 6px 20px -6px rgba(10, 102, 194, 0.8); }
+  .brand-github:hover { color: #fff; background-color: #24292f; border-color: #8b949e; box-shadow: 0 6px 20px -6px rgba(255, 255, 255, 0.25); }
+  .brand-hf:hover { color: #ffd21e; background-color: rgba(255, 210, 30, 0.12); border-color: #ffd21e; box-shadow: 0 6px 20px -6px rgba(255, 210, 30, 0.6); }
+}
+
+/* Portrait: a neon light runs around the frame on hover. */
+@property --neon-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes neon-spin { to { --neon-angle: 360deg; } }
+.neon-frame { position: relative; }
+.neon-frame::before, .neon-frame::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 30px; padding: 2px; pointer-events: none; z-index: 3;
+  background: conic-gradient(from var(--neon-angle), transparent 0 55%, rgba(255, 178, 36, 0.9) 70%, #4fd1c5 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.35s; animation: neon-spin 2.8s linear infinite;
+}
+.neon-frame::after { inset: -6px; padding: 6px; border-radius: 34px; filter: blur(10px); }
+.neon-frame:hover::before { opacity: 1; }
+.neon-frame:hover::after { opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-fx:hover, .brand:hover { transform: none; }
+  .neon-frame::before, .neon-frame::after { animation: none; }
+}

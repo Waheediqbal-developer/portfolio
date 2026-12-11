@@ -12,9 +12,9 @@ const FILTERS: ("All" | Category)[] = ["All", "Agents", "LLM & RAG", "Computer v
 function Links({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {p.demo && <Link href={p.demo} data-track="demo_open" data-project={p.id} className="group/btn inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:bg-white">Try live demo <ArrowIcon className="h-3.5 w-3.5 transition group-hover/btn:translate-x-0.5" /></Link>}
-      {p.demo && <Link href={`${p.demo}#case-study`} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-muted">View case study</Link>}
-      {p.code && <a href={p.code} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-muted"><GitHubIcon className="h-4 w-4" /> Code</a>}
+      {p.demo && <Link href={p.demo} data-track="demo_open" data-project={p.id} className="btn-fx btn-glow-ink group/btn inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg hover:bg-white">Try live demo <ArrowIcon className="h-3.5 w-3.5 transition group-hover/btn:translate-x-0.5" /></Link>}
+      {p.demo && <Link href={`${p.demo}#case-study`} className="btn-fx btn-glow-line inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium">View case study</Link>}
+      {p.code && <a href={p.code} target="_blank" rel="noopener" className="btn-fx btn-glow-line inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-medium"><GitHubIcon className="h-4 w-4" /> Code</a>}
     </div>
   );
 }
@@ -110,7 +110,7 @@ export default function Projects() {
         <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
           {FILTERS.map((f) => (
             <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-              className={`relative rounded-full px-4 py-2 text-sm transition-colors ${filter === f ? "text-bg" : "text-muted hover:text-ink"}`}>
+              className={`btn-fx relative rounded-full px-4 py-2 text-sm ${filter === f ? "text-bg" : "text-muted hover:text-ink"}`}>
               {filter === f && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", bounce: 0.15, duration: 0.45 }} />}
               <span className="relative">{f}</span>
             </button>

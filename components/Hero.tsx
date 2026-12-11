@@ -5,6 +5,7 @@ import { profile, stats } from "@/data/content";
 import { ArrowIcon, GitHubIcon, LinkedInIcon, HFIcon } from "./Icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const HEADLINE = "I build AI that sees, reads and decides.";
 
 /* Landmarks in the photo's own pixel space (900 x 944), so the overlay lines up at any size. */
 const W = 900, H = 944;
@@ -22,9 +23,10 @@ function DetectionPortrait() {
     <div className="relative mx-auto w-full max-w-[460px]">
       {/* backlight */}
       <div className="absolute inset-x-6 bottom-0 top-16 rounded-[28px] bg-[radial-gradient(60%_55%_at_50%_45%,rgba(255,178,36,0.22),transparent_70%)] blur-2xl" aria-hidden />
+      <div className="neon-frame group rounded-[28px]">
       <div className="card relative overflow-hidden rounded-[28px] px-6 pt-8">
         <div className="pointer-events-none absolute inset-0 grid-bg opacity-70" aria-hidden />
-        <div className="relative aspect-[900/944]">
+        <div className="relative aspect-[900/944] origin-bottom transition-transform duration-700 ease-out group-hover:scale-[1.04]">
           <Image src="/img/waheed-v2.webp" alt="Portrait of Waheed Iqbal" fill priority sizes="(max-width: 768px) 90vw, 460px" className="object-contain object-bottom" />
           <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
             {/* face box: corners draw in, then a label */}
@@ -69,6 +71,7 @@ function DetectionPortrait() {
           <span>onsite or remote</span>
         </motion.div>
       </div>
+      </div>
     </div>
   );
 }
@@ -77,7 +80,7 @@ export default function Hero() {
   const reduce = useReducedMotion();
   // One orchestrated entrance: identity, headline, description, actions, then proof.
   const up = (d: number) => ({ initial: reduce ? false : { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay: d, ease: EASE } });
-  const icon = "grid h-10 w-10 place-items-center rounded-xl border border-line text-muted transition hover:border-muted hover:text-ink";
+  const icon = "brand grid h-10 w-10 place-items-center rounded-xl border border-line text-muted";
 
   return (
     <section id="top" className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-28 sm:px-8 md:grid-cols-[1.15fr_1fr] md:pt-36 lg:gap-20">
@@ -90,9 +93,19 @@ export default function Hero() {
             Open to work
           </span>
         </motion.div>
-        <motion.h1 {...up(0.08)} className="balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.2rem]">
-          I build AI that sees, reads and decides.
-        </motion.h1>
+        <h1 className="balance relative text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.2rem]" aria-label={HEADLINE}>
+          {HEADLINE.split(" ").map((word, i) => (
+            <span key={i} aria-hidden className="inline-block overflow-visible pb-1">
+              <motion.span className="inline-block"
+                initial={reduce ? false : { opacity: 0, y: "0.45em", filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.6, delay: 0.12 + i * 0.075, ease: EASE }}>{word}</motion.span>{i < HEADLINE.split(" ").length - 1 && "\u00a0"}
+            </span>
+          ))}
+          {!reduce && (
+            <motion.span aria-hidden className="pointer-events-none absolute inset-x-0 h-[3px] rounded-full bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_18px_rgba(255,178,36,0.8)]"
+              initial={{ top: "0%", opacity: 0 }} animate={{ top: ["0%", "100%"], opacity: [0, 1, 1, 0] }} transition={{ duration: 1.1, delay: 0.95, ease: "easeInOut" }} />
+          )}
+        </h1>
         <motion.ul {...up(0.16)} className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
           {["LLM applications", "AI agents", "Computer vision", "Evaluation"].map((t) => (
             <li key={t} className="rounded-lg border border-line bg-panel/60 px-3 py-1 text-sm text-ink/85">{t}</li>
@@ -102,18 +115,18 @@ export default function Hero() {
           I build AI products with measured results, backed by LLM training and evaluation work at Turing and AI teaching at GIK Institute.
         </motion.p>
         <motion.div {...up(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#projects" className="group inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 font-medium text-bg transition hover:bg-white">
+          <a href="#projects" className="btn-fx btn-glow-ink group inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 font-medium text-bg hover:bg-white">
             Explore projects <ArrowIcon className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
-          <a href="/Waheed-Iqbal-Applied-AI-Engineer-CV.pdf" download data-track="cv_download" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-[#111] transition hover:brightness-110">
-            Download CV <span aria-hidden>↓</span>
+          <a href="/Waheed-Iqbal-Applied-AI-Engineer-CV.pdf" download data-track="cv_download" className="btn-fx btn-glow-accent group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-[#111]">
+            Download CV <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
           </a>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-xl border border-line bg-panel/60 px-5 py-3 font-medium transition hover:border-muted">Contact me</a>
+          <a href="#contact" className="btn-fx btn-glow-line inline-flex items-center gap-2 rounded-xl border border-line bg-panel/60 px-5 py-3 font-medium">Contact me</a>
         </motion.div>
         <motion.div {...up(0.36)} className="mt-5 flex flex-wrap items-center gap-2">
-          <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" data-track="linkedin" className={icon}><LinkedInIcon /></a>
-          <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" data-track="github" className={icon}><GitHubIcon /></a>
-          <a href={profile.huggingface} target="_blank" rel="noopener" aria-label="Hugging Face" className={icon}><HFIcon className="h-5 w-5" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" data-track="linkedin" className={`${icon} brand-linkedin`}><LinkedInIcon /></a>
+          <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" data-track="github" className={`${icon} brand-github`}><GitHubIcon /></a>
+          <a href={profile.huggingface} target="_blank" rel="noopener" aria-label="Hugging Face" className={`${icon} brand-hf`}><HFIcon className="h-5 w-5" /></a>
           <button onClick={() => window.dispatchEvent(new Event("open-chat"))} className="ml-2 text-sm text-muted underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ok">
             or ask my AI assistant about me
           </button>

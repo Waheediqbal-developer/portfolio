@@ -31,7 +31,7 @@ export default function Contact() {
           </div>
           <div className="mt-auto flex gap-2 px-3 pt-6">
             {[[profile.linkedin, "LinkedIn", <LinkedInIcon key="l" />], [profile.github, "GitHub", <GitHubIcon key="g" />], [profile.huggingface, "Hugging Face", <HFIcon key="h" />]].map(([href, label, icon]) => (
-              <a key={label as string} href={href as string} target="_blank" rel="noopener" aria-label={label as string} className="grid h-10 w-10 place-items-center rounded-lg border border-line text-muted transition hover:border-muted hover:text-ink">{icon}</a>
+              <a key={label as string} href={href as string} target="_blank" rel="noopener" aria-label={label as string} className={`brand grid h-10 w-10 place-items-center rounded-lg border border-line text-muted ${label === "LinkedIn" ? "brand-linkedin" : label === "GitHub" ? "brand-github" : "brand-hf"}`}>{icon}</a>
             ))}
           </div>
         </div>
