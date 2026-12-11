@@ -243,7 +243,7 @@ export default function PayrollDemo() {
 
 function esc(s: string) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)); }
 function md(t: string) {
-  const lines = esc(t || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "$1").split("\n");
+  const lines = esc(t || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "$1").split("\n");
   let html = "", list = false;
   for (const l of lines) {
     const m = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
