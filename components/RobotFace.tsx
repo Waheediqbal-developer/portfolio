@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-export type RobotBody = "none" | "stand" | "walk" | "climb";
+export type RobotBody = "none" | "stand" | "walk" | "climb" | "fly";
 
 /* A small baby robot: its eyes follow the pointer and it blinks now and then.
    With a body, it can stand, walk (legs swing) or climb (arms up, legs scrambling). */
@@ -75,9 +75,10 @@ export default function RobotFace({ size = 34, body = "none", gaze }: { size?: n
 }
 
 function Body({ mode, reduce }: { mode: Exclude<RobotBody, "none">; reduce: boolean }) {
-  const moving = !reduce && (mode === "walk" || mode === "climb");
-  const swing = (dir: 1 | -1) => (moving ? { rotate: [dir * 24, -dir * 24, dir * 24] } : { rotate: 0 });
-  const t = { duration: mode === "climb" ? 0.3 : 0.42, repeat: moving ? Infinity : 0, ease: "easeInOut" as const };
+  const moving = !reduce && (mode === "walk" || mode === "climb" || mode === "fly");
+  const amp = mode === "fly" ? 8 : 22;
+  const swing = (dir: 1 | -1) => (moving ? { rotate: [dir * amp, -dir * amp, dir * amp] } : { rotate: 0 });
+  const t = { duration: mode === "fly" ? 1.1 : 0.44, repeat: moving ? Infinity : 0, ease: "easeInOut" as const };
   return (
     <g>
       {/* legs swing from the hips */}
@@ -85,11 +86,13 @@ function Body({ mode, reduce }: { mode: Exclude<RobotBody, "none">; reduce: bool
       <motion.rect x="19.4" y="35" width="4" height="9" rx="2" fill="#e39a12" animate={swing(-1)} transition={t} style={{ transformOrigin: "21.4px 35.5px" }} />
       <rect x="11" y="29" width="14" height="8" rx="3" fill="#ffb224" />
       <circle cx="18" cy="33" r="1.4" fill="#4fd1c5" />
-      {/* arms: down at the sides, or reaching up while climbing */}
-      {mode === "climb" ? (
+      {/* arms: wings flapping slowly while flying, otherwise swinging at the sides */}
+      {mode === "fly" ? (
         <>
-          <motion.line x1="11" y1="31" x2="6" y2="22" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={reduce ? undefined : { y2: [22, 19, 22] }} transition={{ duration: 0.3, repeat: Infinity }} />
-          <motion.line x1="25" y1="31" x2="30" y2="19" stroke="#e39a12" strokeWidth="2.4" strokeLinecap="round" animate={reduce ? undefined : { y2: [19, 22, 19] }} transition={{ duration: 0.3, repeat: Infinity }} />
+          <motion.path d="M11 31 Q5 29 1.5 31 Q5 32.5 11 33 Z" fill="#e39a12" animate={reduce ? undefined : { rotate: [18, -28, 18] }}
+            transition={{ duration: 0.7, repeat: Infinity, ease: "easeInOut" }} style={{ transformOrigin: "11px 32px" }} />
+          <motion.path d="M25 31 Q31 29 34.5 31 Q31 32.5 25 33 Z" fill="#e39a12" animate={reduce ? undefined : { rotate: [-18, 28, -18] }}
+            transition={{ duration: 0.7, repeat: Infinity, ease: "easeInOut" }} style={{ transformOrigin: "25px 32px" }} />
         </>
       ) : (
         <>
