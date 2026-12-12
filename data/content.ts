@@ -136,7 +136,7 @@ export const projects: Project[] = [
     image: "/img/people.webp",
     problem: "Shops and offices record hours of CCTV that nobody watches. Owners want simple numbers: how many people came in, where they spent time, and who has been somewhere too long.",
     built: "A person detector (YOLO26n, cut to the person class and 5 MB) with a ByteTrack-style tracker I wrote and unit-tested, plus line-crossing counts, zones with dwell-time alerts and a movement heatmap. It runs on video files or a webcam entirely in the browser.",
-    result: "Counted 12 of 12 line crossings correctly across four test videos, checked frame by frame, with nothing missed and no false counts. People keep their numbers through crossings and short occlusions, and 9 unit tests cover the tracker and analytics.",
+    result: "Counted 12 of 12 line crossings correctly across four test videos, checked frame by frame, with nothing missed and no false counts. People keep their numbers through crossings and short occlusions, and 10 unit tests cover the tracker and analytics.",
     metric: { value: "12/12", label: "line crossings counted correctly" },
     stack: ["YOLO26", "Multi-object tracking", "ONNX Runtime Web", "TypeScript"],
     demo: "/work/people-analytics",
