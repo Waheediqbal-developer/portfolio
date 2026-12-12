@@ -33,7 +33,7 @@ const jsonLd = {
       knowsAbout: ["Large language models", "Retrieval-augmented generation", "AI agents", "Computer vision", "Model evaluation"],
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Waheed Iqbal · Applied AI Engineer", author: { "@id": `${SITE}/#person` } },
-    ...[["Tooth segmentation on X-rays", "/work/dental-xray"], ["PaperLens", "/work/paperlens"], ["Payroll agent", "/work/payroll-agent"]].map(([name, path]) => ({
+    ...[["Tooth segmentation on X-rays", "/work/dental-xray"], ["PaperLens", "/work/paperlens"], ["Payroll agent", "/work/payroll-agent"], ["CCTV people analytics", "/work/people-analytics"]].map(([name, path]) => ({
       "@type": "SoftwareApplication", name, url: `${SITE}${path}`, applicationCategory: "DeveloperApplication", operatingSystem: "Web", author: { "@id": `${SITE}/#person` },
     })),
   ],

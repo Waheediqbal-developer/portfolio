@@ -20,6 +20,8 @@ check "PaperLens demo page"     "PaperLens"                "$SITE/work/paperlens
 check "PaperLens API"           "qlora"                    "$SITE/api/paperlens/papers"
 check "Payroll demo page"       "Payroll agent"            "$SITE/work/payroll-agent"
 check "Payroll API"             "draft"                    -X POST -H 'Content-Type: application/json' -d '{"ctx":{}}' "$SITE/api/payroll/state"
+check "People analytics page"  "CCTV people analytics"    "$SITE/work/people-analytics"
+check "People model file"      ""                         -r 0-1023 "$SITE/models/people-yolo26n.onnx"
 check "Ask Waheed API"          "\"status\":\"ok\""        "https://ask-waheed.vercel.app/health"
 check "Chatbot knowledge feed"  "# Portfolio (latest)"     "$SITE/api/knowledge"
 
